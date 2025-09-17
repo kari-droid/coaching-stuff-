@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coaching Needs Assessment</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Coaching Needs Assessment</h1>
+            <p>Discover if our coaching services could help you achieve your goals</p>
+        </header>
+
+        <form id="questionnaire" class="questionnaire-form">
+            <div id="questions-container">
+                <!-- Questions will be populated by JavaScript -->
+            </div>
+
+            <button type="submit" id="submit-btn" class="submit-btn">Get My Results</button>
+        </form>
+
+        <div id="results" class="results hidden">
+            <h2>Your Assessment Results</h2>
+            <div class="score-container">
+                <div class="score-circle">
+                    <span id="score-percentage">0%</span>
+                </div>
+            </div>
+            <div id="recommendation" class="recommendation">
+                <!-- Recommendation will be populated by JavaScript -->
+            </div>
+            <button id="restart-btn" class="restart-btn">Take Assessment Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
