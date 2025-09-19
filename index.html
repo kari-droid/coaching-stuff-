@@ -3,37 +3,201 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coaching Needs Assessment</title>
+    <title>One Lev - Where Jewish Hearts Meet</title>
     <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Coaching Needs Assessment</h1>
-            <p>Discover if our coaching services could help you achieve your goals</p>
-        </header>
-
-        <form id="questionnaire" class="questionnaire-form">
-            <div id="questions-container">
-                <!-- Questions will be populated by JavaScript -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <h1>One Lev</h1>
+                <span class="tagline">Husband & Wife Matchmakers • Where Jewish Hearts Meet</span>
             </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#community">Community</a></li>
+                <li><a href="why-we-created.html">Our Story</a></li>
+                <li><a href="#join" class="cta-button">Join Us</a></li>
+            </ul>
+        </nav>
+    </header>
 
-            <button type="submit" id="submit-btn" class="submit-btn">Get My Results</button>
-        </form>
-
-        <div id="results" class="results hidden">
-            <h2>Your Assessment Results</h2>
-            <div class="score-container">
-                <div class="score-circle">
-                    <span id="score-percentage">0%</span>
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2>Find Your Bashert in Our Warm Community</h2>
+                <p class="hero-subtitle">
+                    As a husband-wife matchmaking team, we understand both perspectives—what men and women truly seek in a partner. Whether you light candles every Friday or celebrate only the High Holidays, whether you keep kosher or just love a good bagel—there's a place for you here.
+                </p>
+                <div class="hero-cta">
+                    <button class="primary-button">Start Your Journey</button>
+                    <button class="secondary-button">Learn More</button>
                 </div>
             </div>
-            <div id="recommendation" class="recommendation">
-                <!-- Recommendation will be populated by JavaScript -->
+            <div class="hero-image">
+                <div class="illustration-placeholder">
+                    🌟 Community Illustration 🌟
+                </div>
             </div>
-            <button id="restart-btn" class="restart-btn">Take Assessment Again</button>
+        </section>
+
+        <section class="values">
+            <div class="container">
+                <h3>What Unites Us</h3>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">🤝</div>
+                        <h4>Shared Heritage</h4>
+                        <p>Celebrating our rich traditions, diverse practices, and common threads that bind us together.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">💝</div>
+                        <h4>Dual Perspective Matchmaking</h4>
+                        <p>Our husband-wife team brings unique insights into what both men and women seek, creating deeper, more meaningful connections.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🏡</div>
+                        <h4>Inclusive Community</h4>
+                        <p>Welcoming Jews of all backgrounds, practices, and levels of observance with open arms.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>A Community Built on Understanding</h3>
+                        <p>
+                            At One Lev, we believe that Jewish identity is beautifully diverse.
+                            From those who daven three times a day to those who find spirituality in
+                            Shabbat dinners with friends, from families who've been Jewish for generations
+                            to those who chose this path—every story matters.
+                        </p>
+                        <p>
+                            As a married couple who found each other through the Jewish community, we understand
+                            the unique challenges and hopes that both men and women bring to the search for their bashert.
+                            Our dual perspective allows us to guide you with empathy and insight that only comes from
+                            experiencing both sides of the journey.
+                        </p>
+                        <div class="about-features">
+                            <div class="feature">
+                                <span class="feature-icon">✨</span>
+                                <span>Respectful of all Jewish practices</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">🎯</span>
+                                <span>Husband-wife insights for deeper compatibility</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">🔐</span>
+                                <span>Safe, private, and supportive environment</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <div class="image-placeholder">
+                            📸 Diverse Community Photo
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="community" class="testimonials">
+            <div class="container">
+                <h3>Voices from Our Community</h3>
+                <div class="testimonials-grid">
+                    <div class="testimonial">
+                        <blockquote>
+                            "I was worried about finding someone who would understand my modern Orthodox lifestyle.
+                            Here, I found not just my partner, but a whole community that gets it."
+                        </blockquote>
+                        <cite>— Sarah & David, married 2 years</cite>
+                    </div>
+                    <div class="testimonial">
+                        <blockquote>
+                            "As someone who's culturally Jewish but not particularly religious, I loved that
+                            no one judged my level of observance. I met my wife at a community Havdalah."
+                        </blockquote>
+                        <cite>— Michael & Rachel, engaged</cite>
+                    </div>
+                    <div class="testimonial">
+                        <blockquote>
+                            "Being a convert, I sometimes felt like I didn't fit anywhere. This community
+                            embraced me completely and helped me find my bashert."
+                        </blockquote>
+                        <cite>— Jessica & Aaron, dating 8 months</cite>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="stories" class="stories">
+            <div class="container">
+                <h3>How It Works</h3>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h4>Share Your Story</h4>
+                        <p>Tell us about yourself, your values, and what you're looking for in a partner.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h4>Connect Thoughtfully</h4>
+                        <p>Our husband-wife team will personally introduce you to compatible people who share your vision for the future, drawing from both perspectives.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h4>Build Together</h4>
+                        <p>Start conversations, meet in person, and see where your connection takes you.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="join" class="cta-section">
+            <div class="container">
+                <h3>Ready to Begin?</h3>
+                <p>Join thousands of Jewish singles who are building meaningful relationships in our welcoming community.</p>
+                <div class="cta-buttons">
+                    <button class="primary-button large">Join One Lev</button>
+                    <p class="cta-note">Free to browse • Safe & private • All backgrounds welcome</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h4>One Lev</h4>
+                    <p>Building Jewish community, one connection at a time.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h5>Community</h5>
+                        <a href="#about">About Us</a>
+                        <a href="#stories">Success Stories</a>
+                        <a href="#safety">Safety</a>
+                    </div>
+                    <div class="link-group">
+                        <h5>Support</h5>
+                        <a href="#help">Help Center</a>
+                        <a href="#contact">Contact</a>
+                        <a href="#privacy">Privacy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 One Lev. Made with love for the Jewish community.</p>
+            </div>
         </div>
-    </div>
+    </footer>
 
     <script src="script.js"></script>
 </body>

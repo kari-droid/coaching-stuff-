@@ -1,215 +1,205 @@
-const questions = [
-    {
-        id: 1,
-        text: "How clear are you about your personal and professional goals?",
-        options: [
-            { text: "Very clear - I have specific, written goals", value: 1 },
-            { text: "Somewhat clear - I have general ideas", value: 5 },
-            { text: "Unclear - I'm not sure what I want", value: 10 }
-        ]
-    },
-    {
-        id: 2,
-        text: "How often do you struggle with time management and productivity?",
-        options: [
-            { text: "Rarely - I manage my time very well", value: 2 },
-            { text: "Sometimes - I have occasional challenges", value: 6 },
-            { text: "Frequently - I often feel overwhelmed", value: 10 }
-        ]
-    },
-    {
-        id: 3,
-        text: "How satisfied are you with your work-life balance?",
-        options: [
-            { text: "Very satisfied - I have great balance", value: 1 },
-            { text: "Somewhat satisfied - could be better", value: 5 },
-            { text: "Not satisfied - I struggle with balance", value: 10 }
-        ]
-    },
-    {
-        id: 4,
-        text: "How confident are you when making important decisions?",
-        options: [
-            { text: "Very confident - I trust my judgment", value: 2 },
-            { text: "Moderately confident - I sometimes doubt myself", value: 6 },
-            { text: "Not confident - I often second-guess decisions", value: 10 }
-        ]
-    },
-    {
-        id: 5,
-        text: "How motivated are you to work on personal development?",
-        options: [
-            { text: "Highly motivated - I actively seek growth", value: 2 },
-            { text: "Somewhat motivated - I think about it sometimes", value: 5 },
-            { text: "Not very motivated - I rarely focus on it", value: 9 }
-        ]
-    },
-    {
-        id: 6,
-        text: "How well do you follow through on commitments to yourself?",
-        options: [
-            { text: "Very well - I keep my promises to myself", value: 1 },
-            { text: "Sometimes - I follow through about half the time", value: 6 },
-            { text: "Poorly - I often break commitments to myself", value: 10 }
-        ]
-    },
-    {
-        id: 7,
-        text: "How do you handle stress and pressure?",
-        options: [
-            { text: "Very well - I have effective coping strategies", value: 2 },
-            { text: "Moderately well - I manage but could improve", value: 6 },
-            { text: "Poorly - stress significantly affects me", value: 10 }
-        ]
-    },
-    {
-        id: 8,
-        text: "How satisfied are you with your career progress?",
-        options: [
-            { text: "Very satisfied - I'm on track with my goals", value: 1 },
-            { text: "Somewhat satisfied - making some progress", value: 5 },
-            { text: "Not satisfied - I feel stuck or behind", value: 10 }
-        ]
-    },
-    {
-        id: 9,
-        text: "How open are you to learning new skills and approaches?",
-        options: [
-            { text: "Very open - I actively seek new learning", value: 1 },
-            { text: "Somewhat open - I learn when necessary", value: 4 },
-            { text: "Not very open - I prefer familiar methods", value: 8 }
-        ]
-    },
-    {
-        id: 10,
-        text: "How strong is your support system for achieving goals?",
-        options: [
-            { text: "Very strong - I have great support", value: 2 },
-            { text: "Moderate - some support but could be better", value: 6 },
-            { text: "Weak - I often feel like I'm on my own", value: 10 }
-        ]
-    }
-];
+document.addEventListener('DOMContentLoaded', function() {
+    // Smooth scrolling for navigation links
+    const navLinks = document.querySelectorAll('.nav-menu a[href^="#"]');
 
-let currentAnswers = {};
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
 
-function initializeQuestionnaire() {
-    const questionsContainer = document.getElementById('questions-container');
+            const targetId = this.getAttribute('href').substring(1);
+            const targetSection = document.getElementById(targetId);
 
-    questions.forEach(question => {
-        const questionDiv = document.createElement('div');
-        questionDiv.className = 'question';
-
-        questionDiv.innerHTML = `
-            <h3><span class="question-number">Question ${question.id}:</span> ${question.text}</h3>
-            <div class="options">
-                ${question.options.map(option => `
-                    <div class="option">
-                        <input type="radio" id="q${question.id}_${option.value}"
-                               name="question${question.id}" value="${option.value}">
-                        <label for="q${question.id}_${option.value}">${option.text}</label>
-                    </div>
-                `).join('')}
-            </div>
-        `;
-
-        questionsContainer.appendChild(questionDiv);
+            if (targetSection) {
+                targetSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
     });
 
-    addEventListeners();
-}
+    // Button interactions
+    const primaryButtons = document.querySelectorAll('.primary-button');
+    const secondaryButtons = document.querySelectorAll('.secondary-button');
 
-function addEventListeners() {
-    const form = document.getElementById('questionnaire');
-    const submitBtn = document.getElementById('submit-btn');
-    const restartBtn = document.getElementById('restart-btn');
+    primaryButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Add a gentle animation
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 150);
 
-    form.addEventListener('change', (e) => {
-        if (e.target.type === 'radio') {
-            const questionId = e.target.name.replace('question', '');
-            currentAnswers[questionId] = parseInt(e.target.value);
+            // For demo purposes - in real app this would redirect to registration
+            showRegistrationModal();
+        });
+    });
 
-            checkFormCompletion();
+    secondaryButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Scroll to about section for "Learn More"
+            const aboutSection = document.getElementById('about');
+            if (aboutSection) {
+                aboutSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Add subtle animations on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observe elements for animation
+    const animatedElements = document.querySelectorAll('.value-card, .testimonial, .step');
+    animatedElements.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+
+    // Mobile menu toggle (for smaller screens)
+    const nav = document.querySelector('.nav');
+    const navMenu = document.querySelector('.nav-menu');
+
+    // Add mobile menu button if needed
+    if (window.innerWidth <= 768) {
+        addMobileMenuToggle();
+    }
+
+    // Handle window resize
+    window.addEventListener('resize', function() {
+        if (window.innerWidth <= 768 && !document.querySelector('.mobile-menu-toggle')) {
+            addMobileMenuToggle();
+        } else if (window.innerWidth > 768 && document.querySelector('.mobile-menu-toggle')) {
+            removeMobileMenuToggle();
         }
     });
 
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        calculateAndShowResults();
-    });
+    function addMobileMenuToggle() {
+        // Create mobile menu toggle button
+        const mobileToggle = document.createElement('button');
+        mobileToggle.className = 'mobile-menu-toggle';
+        mobileToggle.innerHTML = '☰';
+        mobileToggle.style.cssText = `
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            cursor: pointer;
+            padding: 0.5rem;
+            display: block;
+        `;
 
-    restartBtn.addEventListener('click', restartQuestionnaire);
-}
+        // Insert before nav menu
+        nav.insertBefore(mobileToggle, navMenu);
 
-function checkFormCompletion() {
-    const submitBtn = document.getElementById('submit-btn');
-    const allAnswered = Object.keys(currentAnswers).length === questions.length;
+        // Toggle menu visibility
+        mobileToggle.addEventListener('click', function() {
+            navMenu.style.display = navMenu.style.display === 'none' ? 'flex' : 'none';
+        });
 
-    submitBtn.disabled = !allAnswered;
-}
-
-function calculateAndShowResults() {
-    const totalScore = Object.values(currentAnswers).reduce((sum, value) => sum + value, 0);
-    const percentage = Math.round(totalScore);
-
-    displayResults(percentage);
-}
-
-function displayResults(percentage) {
-    const questionnaire = document.getElementById('questionnaire');
-    const results = document.getElementById('results');
-    const scoreElement = document.getElementById('score-percentage');
-    const recommendationElement = document.getElementById('recommendation');
-
-    questionnaire.classList.add('hidden');
-    results.classList.remove('hidden');
-
-    scoreElement.textContent = `${percentage}%`;
-
-    let recommendation;
-    let needLevel;
-
-    if (percentage <= 40) {
-        needLevel = 'low-need';
-        recommendation = {
-            title: "Low Coaching Need",
-            message: "Great job! You seem to have strong self-management skills and clear direction. You might benefit from occasional check-ins or specialized coaching for specific goals, but you're generally on a good path. Consider our coaching services for advanced skill development or when facing new challenges."
-        };
-    } else if (percentage <= 70) {
-        needLevel = 'moderate-need';
-        recommendation = {
-            title: "Moderate Coaching Need",
-            message: "You have some solid foundations but there are areas where coaching could make a significant difference. Our services could help you develop better strategies, increase accountability, and accelerate your progress toward your goals. Consider scheduling a consultation to discuss your specific needs."
-        };
-    } else {
-        needLevel = 'high-need';
-        recommendation = {
-            title: "High Coaching Need",
-            message: "You would likely benefit greatly from professional coaching support. The areas you're struggling with are common challenges that coaching can effectively address. Our personalized approach can help you gain clarity, develop better systems, and create sustainable positive changes. We strongly recommend scheduling a consultation to get started."
-        };
+        // Hide menu initially on mobile
+        navMenu.style.display = 'none';
     }
 
-    results.className = `results ${needLevel}`;
-    recommendationElement.innerHTML = `
-        <h3>${recommendation.title}</h3>
-        <p>${recommendation.message}</p>
-    `;
-}
+    function removeMobileMenuToggle() {
+        const toggle = document.querySelector('.mobile-menu-toggle');
+        if (toggle) {
+            toggle.remove();
+            navMenu.style.display = 'flex';
+        }
+    }
 
-function restartQuestionnaire() {
-    currentAnswers = {};
+    // Registration modal (demo purposes)
+    function showRegistrationModal() {
+        // Create modal overlay
+        const modalOverlay = document.createElement('div');
+        modalOverlay.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        `;
 
-    const questionnaire = document.getElementById('questionnaire');
-    const results = document.getElementById('results');
-    const submitBtn = document.getElementById('submit-btn');
+        // Create modal content
+        const modalContent = document.createElement('div');
+        modalContent.style.cssText = `
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        `;
 
-    questionnaire.classList.remove('hidden');
-    results.classList.add('hidden');
+        modalContent.innerHTML = `
+            <h3 style="color: var(--primary-blue); margin-bottom: 1rem;">Welcome to One Lev!</h3>
+            <p style="margin-bottom: 2rem; color: var(--text-medium);">
+                Thank you for your interest in joining our community. In a real application,
+                this would redirect you to our registration process where you can create your profile
+                and start connecting with other Jewish singles.
+            </p>
+            <button class="primary-button" onclick="this.closest('.modal-overlay').remove()">
+                Got it!
+            </button>
+            <br><br>
+            <small style="color: var(--text-light);">This is a demo website created to showcase the design and concept.</small>
+        `;
 
-    const radioButtons = document.querySelectorAll('input[type="radio"]');
-    radioButtons.forEach(radio => radio.checked = false);
+        modalOverlay.className = 'modal-overlay';
+        modalOverlay.appendChild(modalContent);
+        document.body.appendChild(modalOverlay);
 
-    submitBtn.disabled = true;
-}
+        // Close modal when clicking overlay
+        modalOverlay.addEventListener('click', function(e) {
+            if (e.target === modalOverlay) {
+                modalOverlay.remove();
+            }
+        });
+    }
 
-document.addEventListener('DOMContentLoaded', initializeQuestionnaire);
+    // Add some interactive feedback to cards
+    const cards = document.querySelectorAll('.value-card, .testimonial, .step');
+    cards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px) scale(1.02)';
+        });
+
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+        });
+    });
+
+    // Gentle parallax effect for hero section
+    window.addEventListener('scroll', function() {
+        const scrolled = window.pageYOffset;
+        const hero = document.querySelector('.hero');
+        const heroContent = document.querySelector('.hero-content');
+
+        if (hero && scrolled < hero.offsetHeight) {
+            heroContent.style.transform = `translateY(${scrolled * 0.1}px)`;
+        }
+    });
+});
