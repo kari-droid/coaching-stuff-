@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career & Leadership Coaching Assessment | dB Coaching Group</title>
+    <link rel="stylesheet" href="db-coaching-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <h1>dB Coaching Group</h1>
+                <span class="tagline">Career & Leadership Development</span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Career & Leadership Coaching Assessment</h2>
+                    <p class="hero-subtitle">
+                        Discover where you stand in your career journey and what support
+                        could help you reach your next level of success.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="questionnaire-section">
+            <div class="container">
+                <form id="coaching-questionnaire" class="questionnaire-form">
+                    <div class="question-card">
+                        <h3><span class="question-number">1.</span> Growth & Clarity</h3>
+                        <p class="question-text">Do you feel clear about your career direction and the next steps you want to take?</p>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="question1" value="1">
+                                <span class="option-text">Yes, very clear</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="question1" value="2">
+                                <span class="option-text">Somewhat clear, but I could use more guidance</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="question1" value="3">
+                                <span class="option-text">Not clear at all</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <h3><span class="question-number">2.</span> Leadership Confidence</h3>
+                        <p class="question-text">How confident are you in your ability to lead your team (or yourself) effectively, especially in times of stress or change?</p>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="question2" value="1">
+                                <span class="option-text">Very confident</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="question2" value="2">
+                                <span class="option-text">Somewhat confident</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="question2" value="3">
+                                <span class="option-text">Not confident</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <h3><span class="question-number">3.</span> Work/Life Integration</h3>
+                        <p class="question-text">How often do you feel like your work is taking over your personal life and leaving little space for you to recharge?</p>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="question3" value="1">
+                                <span class="option-text">Rarely</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="question3" value="2">
+                                <span class="option-text">Sometimes</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="question3" value="3">
+                                <span class="option-text">Often</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <h3><span class="question-number">4.</span> Team & People Challenges</h3>
+                        <p class="question-text">When it comes to managing people (coworkers, employees, or leadership above you), how often do you feel frustrated, stuck, or unsure of how to handle it?</p>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="question4" value="1">
+                                <span class="option-text">Rarely</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="question4" value="2">
+                                <span class="option-text">Sometimes</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="question4" value="3">
+                                <span class="option-text">Often</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <h3><span class="question-number">5.</span> Support & Development</h3>
+                        <p class="question-text">What would be most valuable to you right now?</p>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="question5" value="career">
+                                <span class="option-text">Tools and strategies to grow my career</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="question5" value="leadership">
+                                <span class="option-text">Coaching to strengthen my leadership skills</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="question5" value="balance">
+                                <span class="option-text">Guidance on balancing work and personal life</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="question5" value="all">
+                                <span class="option-text">All of the above</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="submit-section">
+                        <button type="submit" id="submit-btn" class="submit-btn" disabled>Get My Results</button>
+                    </div>
+                </form>
+
+                <div id="results" class="results hidden">
+                    <div class="results-header">
+                        <h2>Your Coaching Assessment Results</h2>
+                    </div>
+
+                    <div class="results-content">
+                        <div class="score-section">
+                            <div class="score-card">
+                                <h3>Your Coaching Readiness Score</h3>
+                                <div class="score-display">
+                                    <span id="score-number">0</span>
+                                    <span class="score-label">out of 12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="recommendation-section">
+                            <div id="recommendation-content">
+                                <!-- Recommendation will be inserted here -->
+                            </div>
+                        </div>
+
+                        <div class="next-steps">
+                            <h3>Ready to Take the Next Step?</h3>
+                            <p>Schedule a complimentary consultation with dB Coaching Group to discuss your specific goals and how we can support your growth.</p>
+                            <button class="cta-button">Schedule Free Consultation</button>
+                            <button class="restart-btn" id="restart-btn">Retake Assessment</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h4>dB Coaching Group</h4>
+                    <p>Empowering leaders to achieve their full potential through career and leadership development.</p>
+                </div>
+                <div class="footer-contact">
+                    <h5>Get in Touch</h5>
+                    <p>Ready to accelerate your growth? Let's connect.</p>
+                    <a href="#" class="contact-link">Schedule a Consultation</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 dB Coaching Group. Professional coaching for career and leadership excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="db-coaching-script.js"></script>
+</body>
+</html>
